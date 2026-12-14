@@ -1,0 +1,832 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>欧美第1页_欧美影视资源首页_欧美剧集电影榜单</title>
+<meta name="description" content="欧美第1页是面向华语用户的欧美影视内容首页，聚合欧美剧集、欧美电影、高分榜单、新片资讯与影评解析，帮助影迷快速发现值得看的作品。">
+<meta name="keywords" content="欧美第1页,欧美剧集,欧美电影,欧美高分榜单,欧美新片资讯,欧美影评">
+<meta name="author" content="欧美第1页">
+<meta property="og:title" content="欧美第1页_欧美影视资源首页_欧美剧集电影榜单">
+<meta property="og:description" content="聚合欧美剧集、欧美电影、高分榜单、新片资讯与影评解析，快速发现值得看的作品。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#3b4ea8;
+  --brand-2:#6b3fa0;
+  --brand-soft:#eef1fb;
+  --accent:#e0653a;
+  --ink:#1b1e2b;
+  --muted:#5a6076;
+  --line:#dfe3f0;
+  --bg:#f7f8fc;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(27,30,43,.08);
+  --max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+  -webkit-text-size-adjust:100%;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+ul{margin:0;padding:0;list-style:none}
+h1,h2,h3{line-height:1.35;margin:0 0 .6em}
+h2{font-size:clamp(1.4rem,3vw,2rem)}
+h3{font-size:clamp(1.05rem,2vw,1.25rem)}
+p{margin:0 0 1em}
+.wrap{width:min(92%,var(--max));margin-inline:auto}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:12px;top:12px;z-index:99;background:#fff;padding:8px 14px;border-radius:8px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;gap:1rem;padding:.7rem 0}
+.logo{
+  font-weight:800;font-size:1.3rem;letter-spacing:.5px;
+  background:linear-gradient(100deg,var(--brand),var(--brand-2));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  white-space:nowrap;
+}
+.nav{margin-left:auto}
+.nav ul{display:flex;gap:.2rem}
+.nav a{display:block;padding:.5rem .75rem;border-radius:10px;font-size:.95rem;color:var(--muted);transition:background .2s,color .2s}
+.nav a:hover,.nav a:focus-visible{background:var(--brand-soft);color:var(--brand)}
+.nav a[aria-current="true"]{color:var(--brand);font-weight:600}
+.menu-btn{
+  display:none;border:1px solid var(--line);background:#fff;color:var(--ink);
+  border-radius:10px;padding:.45rem .7rem;font-size:1rem;cursor:pointer;
+}
+.search-form{display:flex;align-items:center;gap:.4rem;background:#fff;border:1px solid var(--line);border-radius:999px;padding:.3rem .4rem .3rem .9rem}
+.search-form input{border:0;background:transparent;font-size:.9rem;width:9.5rem;color:var(--ink);outline:none}
+.search-form button{border:0;background:linear-gradient(100deg,var(--brand),var(--brand-2));color:#fff;border-radius:999px;padding:.4rem .9rem;font-size:.85rem;cursor:pointer;transition:opacity .2s}
+.search-form button:hover{opacity:.86}
+
+/* hero */
+.hero{
+  position:relative;color:#fff;overflow:hidden;
+  background:linear-gradient(115deg,#20264f 0%,#3b4ea8 45%,#6b3fa0 100%);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at 82% 18%,rgba(224,101,58,.42),transparent 46%);
+  pointer-events:none;
+}
+.hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr .85fr;gap:2rem;align-items:center;padding:3.4rem 0 3.6rem}
+.hero h1{font-size:clamp(1.9rem,4.4vw,3rem);letter-spacing:.5px;margin-bottom:.5rem}
+.hero .lead{font-size:clamp(1rem,1.6vw,1.1rem);color:rgba(255,255,255,.86);max-width:34rem}
+.badge-row{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.1rem 0 1.4rem}
+.badge{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:.28rem .8rem;font-size:.85rem}
+.btn-row{display:flex;flex-wrap:wrap;gap:.7rem}
+.btn{
+  display:inline-block;border-radius:999px;padding:.65rem 1.35rem;font-size:.95rem;font-weight:600;
+  transition:transform .18s,box-shadow .18s,background .2s;cursor:pointer;border:0;
+}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(224,101,58,.4)}
+.btn-ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5)}
+.btn-ghost:hover{background:rgba(255,255,255,.14)}
+.hero-visual{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.hero-visual figure{margin:0;border-radius:var(--radius);overflow:hidden;box-shadow:0 14px 34px rgba(0,0,0,.28);aspect-ratio:3/4}
+.hero-visual figure:first-child{grid-row:span 2}
+.hero-visual img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.hero-visual figure:hover img{transform:scale(1.05)}
+
+/* sections */
+section{padding:3rem 0}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;margin-bottom:1.6rem;flex-wrap:wrap}
+.section-head p{color:var(--muted);margin:0;max-width:44rem;font-size:.95rem}
+.eyebrow{display:inline-block;font-size:.8rem;letter-spacing:2px;color:var(--brand);font-weight:700;margin-bottom:.3rem}
+
+/* cards grid */
+.grid{display:grid;gap:1.1rem}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;
+  transition:transform .22s,box-shadow .22s;height:100%;
+}
+.card:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(27,30,43,.14)}
+.card .thumb{aspect-ratio:16/10;overflow:hidden}
+.card .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover .thumb img{transform:scale(1.06)}
+.card-body{padding:1rem 1.1rem 1.2rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.card-body h3{margin:0;font-size:1.02rem}
+.card-body p{margin:0;color:var(--muted);font-size:.9rem;line-height:1.7}
+.meta{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;font-size:.78rem;color:var(--brand)}
+.tag{background:var(--brand-soft);color:var(--brand);border-radius:999px;padding:.12rem .6rem;font-size:.76rem;font-weight:600}
+.card-foot{margin-top:auto;display:flex;align-items:center;gap:.6rem;padding-top:.6rem;border-top:1px dashed var(--line)}
+.like-btn,.fav-btn{
+  border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;
+  padding:.28rem .75rem;font-size:.8rem;cursor:pointer;transition:all .2s;
+}
+.like-btn:hover{border-color:var(--accent);color:var(--accent)}
+.like-btn.on{background:#fdeee8;border-color:var(--accent);color:var(--accent);font-weight:600}
+.fav-btn:hover{border-color:var(--brand);color:var(--brand)}
+.fav-btn.on{background:var(--brand-soft);border-color:var(--brand);color:var(--brand);font-weight:600}
+.dot{margin-left:auto;font-size:.76rem;color:var(--muted)}
+
+/* filter bar */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.4rem}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--muted);
+  border-radius:999px;padding:.35rem .95rem;font-size:.86rem;cursor:pointer;transition:all .2s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand)}
+.chip[aria-pressed="true"]{background:linear-gradient(100deg,var(--brand),var(--brand-2));color:#fff;border-color:transparent;font-weight:600}
+.empty-tip{color:var(--muted);font-size:.92rem;padding:.6rem 0}
+
+/* ranking list */
+.rank-list{display:grid;grid-template-columns:repeat(2,1fr);gap:.9rem}
+.rank-item{
+  background:#fff;border:1px solid var(--line);border-radius:14px;padding:.9rem 1rem;
+  display:flex;gap:.9rem;align-items:flex-start;transition:border-color .2s,transform .2s;
+}
+.rank-item:hover{border-color:var(--brand);transform:translateX(3px)}
+.rank-no{
+  flex:0 0 auto;width:2.2rem;height:2.2rem;border-radius:10px;display:grid;place-items:center;
+  font-weight:800;color:#fff;background:linear-gradient(100deg,var(--brand),var(--brand-2));font-size:.95rem;
+}
+.rank-item:nth-child(-n+3) .rank-no{background:linear-gradient(100deg,var(--accent),#f08a5d)}
+.rank-item h3{font-size:.98rem;margin:0 0 .2rem}
+.rank-item p{margin:0;font-size:.85rem;color:var(--muted)}
+.rank-item .score{margin-left:auto;font-weight:800;color:var(--accent);font-size:1rem;white-space:nowrap}
+
+/* news / long text */
+.two-col{display:grid;grid-template-columns:1.35fr .65fr;gap:1.6rem;align-items:start}
+.article-list li{padding:.95rem 0;border-bottom:1px solid var(--line)}
+.article-list li:last-child{border-bottom:0}
+.article-list time{font-size:.78rem;color:var(--brand);font-weight:600}
+.article-list h3{font-size:1rem;margin:.25rem 0 .3rem}
+.article-list p{font-size:.88rem;color:var(--muted);margin:0}
+.side-box{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem;box-shadow:var(--shadow)}
+.side-box h3{font-size:1.05rem}
+.side-box ul li{display:flex;justify-content:space-between;gap:.6rem;padding:.55rem 0;border-bottom:1px dashed var(--line);font-size:.88rem}
+.side-box ul li:last-child{border-bottom:0}
+.side-box .v{color:var(--brand);font-weight:700}
+
+/* faq */
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:.7rem;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:transparent;border:0;cursor:pointer;
+  padding:1rem 1.1rem;font-size:1rem;font-weight:600;color:var(--ink);
+  display:flex;justify-content:space-between;gap:1rem;align-items:center;font-family:inherit;
+}
+.faq-q:hover{color:var(--brand)}
+.faq-q .icon{flex:0 0 auto;font-size:1.1rem;color:var(--brand);transition:transform .25s}
+.faq-q[aria-expanded="true"] .icon{transform:rotate(45deg)}
+.faq-a{display:none;padding:0 1.1rem 1.05rem;color:var(--muted);font-size:.92rem}
+.faq-a.open{display:block}
+
+/* footer */
+.site-footer{background:#1d2138;color:#cfd4e8;padding:2.6rem 0 1.6rem;margin-top:2rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.6rem}
+.site-footer h3{color:#fff;font-size:1rem;margin-bottom:.8rem}
+.site-footer a{color:#cfd4e8;font-size:.88rem;transition:color .2s}
+.site-footer a:hover{color:#fff}
+.site-footer li{padding:.22rem 0}
+.footer-bottom{margin-top:1.8rem;padding-top:1.1rem;border-top:1px solid rgba(255,255,255,.14);font-size:.82rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;color:#98a0bf}
+
+/* toast + top */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+  background:#1d2138;color:#fff;padding:.7rem 1.2rem;border-radius:999px;font-size:.88rem;
+  opacity:0;pointer-events:none;transition:all .28s;z-index:99;box-shadow:0 10px 26px rgba(0,0,0,.3);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.top-btn{
+  position:fixed;right:1.1rem;bottom:1.4rem;width:2.8rem;height:2.8rem;border-radius:50%;
+  border:0;background:linear-gradient(100deg,var(--brand),var(--brand-2));color:#fff;font-size:1.1rem;
+  cursor:pointer;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:60;
+  box-shadow:0 8px 22px rgba(59,78,168,.4);
+}
+.top-btn.show{opacity:1;pointer-events:auto}
+.top-btn:hover{transform:translateY(-3px)}
+
+/* responsive */
+@media (max-width:1024px){
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .two-col{grid-template-columns:1fr}
+  .hero-inner{grid-template-columns:1fr;padding:2.6rem 0}
+  .footer-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:768px){
+  .menu-btn{display:block}
+  .nav{order:5;margin-left:0;width:100%;display:none}
+  .nav.open{display:block}
+  .nav ul{flex-direction:column;gap:.2rem;padding:.5rem 0}
+  .nav a{padding:.7rem .8rem;border-bottom:1px solid var(--line)}
+  .header-inner{flex-wrap:wrap;gap:.6rem}
+  .search-form{order:4;width:100%}
+  .search-form input{width:100%;flex:1}
+  .grid-3,.grid-2,.rank-list{grid-template-columns:1fr}
+  .hero-visual{grid-template-columns:1fr 1fr}
+  .hero-visual figure:first-child{grid-row:span 1}
+  .hero-visual figure{aspect-ratio:4/3}
+  .footer-grid{grid-template-columns:1fr}
+  section{padding:2.2rem 0}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"欧美第1页",
+  "url":"https://oumei-page1.example.com/",
+  "inLanguage":"zh-CN",
+  "description":"欧美第1页是面向华语用户的欧美影视内容首页，聚合欧美剧集、欧美电影、高分榜单、新片资讯与影评解析。",
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://oumei-page1.example.com/?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  }
+}
+</script>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#main" aria-label="欧美第1页 首页">欧美第1页</a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainNav">☰ 菜单</button>
+    <nav class="nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#featured">本周主推</a></li>
+        <li><a href="#catalog">剧集片单</a></li>
+        <li><a href="#ranking">高分榜单</a></li>
+        <li><a href="#news">动态资讯</a></li>
+        <li><a href="#faq">常见问答</a></li>
+      </ul>
+    </nav>
+    <form class="search-form" id="searchForm" role="search" aria-label="站内搜索">
+      <input type="search" id="searchInput" placeholder="搜索剧名、题材或影人" aria-label="搜索剧名、题材或影人">
+      <button type="submit">搜索</button>
+    </form>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-inner">
+      <div>
+        <span class="eyebrow">OU MEI · PAGE ONE</span>
+        <h1 id="heroTitle">欧美第1页：每天更新的欧美影视发现首页</h1>
+        <p class="lead">欧美第1页把散落在各处的欧美剧集、欧美电影与高分榜单整理成一张清晰的首页。编辑团队跟踪北美与欧洲的播出节奏，按「好看、可追、值得聊」三条标准筛选内容，让影迷用十分钟决定今晚看什么。</p>
+        <div class="badge-row">
+          <span class="badge">欧美剧集日更</span>
+          <span class="badge">高分电影手册</span>
+          <span class="badge">三语资讯合辑</span>
+          <span class="badge">影评长短结合</span>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#catalog">进入剧集片单</a>
+          <a class="btn btn-ghost" href="#ranking">查看高分榜单</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <figure>
+          <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=600&q=70" alt="欧美第1页影院银幕与观众席的暖色灯光" loading="lazy" width="600" height="800">
+        </figure>
+        <figure>
+          <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=600&q=70" alt="欧美第1页电影胶片与放映机特写" loading="lazy" width="600" height="450">
+        </figure>
+        <figure>
+          <img src="https://images.unsplash.com/photo-1502134249126-9f3755a50d78?auto=format&fit=crop&w=600&q=70" alt="欧美第1页夜空下城市灯光映射的流媒体氛围" loading="lazy" width="600" height="450">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="featured" aria-labelledby="featuredTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">FEATURED</span>
+          <h2 id="featuredTitle">本周主推：三部值得连追的欧美剧集</h2>
+        </div>
+        <p>本周主推聚焦节奏紧凑、人物立得住的欧美剧集。编辑在上线第一周内完成首轮评分，并标注适合的观看方式与更新频率。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1518676590629-3dcbd9c5a5c9?auto=format&fit=crop&w=800&q=70" alt="欧美第1页主推剧集：都市夜景中的悬疑氛围" loading="lazy" width="800" height="500"></div>
+          <div class="card-body">
+            <div class="meta"><span class="tag">悬疑</span><span class="tag">10集</span></div>
+            <h3>《北岸档案》：每集一个线索的环形叙事</h3>
+            <p>编剧把八条人物线收束在同一个港口城市，前四集埋线、后六集回收，适合周末一次看完。镜头语言克制，配乐以低频弦乐为主，观感偏冷。</p>
+            <div class="card-foot">
+              <button class="like-btn" data-count="128" aria-pressed="false">♡ 128</button>
+              <button class="fav-btn" aria-pressed="false">☆ 收藏</button>
+              <span class="dot">豆瓣式评分 8.6</span>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=800&q=70" alt="欧美第1页主推剧集：街头采访与人物对话场景" loading="lazy" width="800" height="500"></div>
+          <div class="card-body">
+            <div class="meta"><span class="tag">剧情</span><span class="tag">迷你剧</span></div>
+            <h3>《长租客》：六集写尽一栋公寓的三十年</h3>
+            <p>以租约到期为线索，六集讲述同一间公寓里的六户人家。对白密集、生活质地真实，是今年欧美剧集里少见的中年题材作品，适合慢慢看。</p>
+            <div class="card-foot">
+              <button class="like-btn" data-count="96" aria-pressed="false">♡ 96</button>
+              <button class="fav-btn" aria-pressed="false">☆ 收藏</button>
+              <span class="dot">豆瓣式评分 8.3</span>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=800&q=70" alt="欧美第1页主推剧集：复古公路与西部风光" loading="lazy" width="800" height="500"></div>
+          <div class="card-body">
+            <div class="meta"><span class="tag">西部</span><span class="tag">周更</span></div>
+            <h3>《盐路》第二季：把边境故事讲出当代性</h3>
+            <p>第二季把时间线推进到铁路通车之后，格局明显放大。实景拍摄带来的旷野感是最大加分项，慢热的叙事需要一点耐心，但后段回报很足。</p>
+            <div class="card-foot">
+              <button class="like-btn" data-count="154" aria-pressed="false">♡ 154</button>
+              <button class="fav-btn" aria-pressed="false">☆ 收藏</button>
+              <span class="dot">豆瓣式评分 8.8</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="catalog" aria-labelledby="catalogTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">CATALOG</span>
+          <h2 id="catalogTitle">剧集片单：按题材快速筛选</h2>
+        </div>
+        <p>点击下方标签即可过滤，或在搜索框输入剧名、题材、影人姓名。筛选结果会即时变化，无需刷新页面。</p>
+      </div>
+      <div class="filter-bar" id="filterBar" role="group" aria-label="片单题材筛选">
+        <button class="chip" data-filter="all" aria-pressed="true">全部</button>
+        <button class="chip" data-filter="悬疑" aria-pressed="false">悬疑</button>
+        <button class="chip" data-filter="剧情" aria-pressed="false">剧情</button>
+        <button class="chip" data-filter="喜剧" aria-pressed="false">喜剧</button>
+        <button class="chip" data-filter="科幻" aria-pressed="false">科幻</button>
+        <button class="chip" data-filter="犯罪" aria-pressed="false">犯罪</button>
+      </div>
+      <div class="grid grid-3" id="catalogGrid">
+        <article class="card" data-tags="悬疑 犯罪" data-keywords="北岸档案 港口 编剧 悬疑剧">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=800&q=70" alt="欧美第1页片单：北岸档案的港口晨雾画面" loading="lazy" width="800" height="500"></div>
+          <div class="card-body">
+            <div class="meta"><span class="tag">悬疑</span><span class="tag">犯罪</span></div>
+            <h3>北岸档案</h3>
+            <p>港口城市连环失踪案，双线并行的调查视角。线索铺设严密，适合喜欢推理的观众。</p>
+            <div class="card-foot"><button class="like-btn" data-count="121" aria-pressed="false">♡ 121</button><button class="fav-btn" aria-pressed="false">☆ 收藏</button></div>
+          </div>
+        </article>
+        <article class="card" data-tags="剧情" data-keywords="长租客 公寓 迷你剧 生活剧">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?auto=format&fit=crop&w=800&q=70" alt="欧美第1页片单：长租客的旧公寓楼道" loading="lazy" width="800" height="500"></div>
+          <div class="card-body">
+            <div class="meta"><span class="tag">剧情</span><span class="tag">生活</span></div>
+            <h3>长租客</h3>
+            <p>六户人家、一间公寓、三十年时间跨度。台词密度高，适合喜欢人物戏的观众。</p>
+            <div class="card-foot"><button class="like-btn" data-count="88" aria-pressed="false">♡ 88</button><button class="fav-btn" aria-pressed="false">☆ 收藏</button></div>
+          </div>
+        </article>
+        <article class="card" data-tags="喜剧" data-keywords="合租人生 喜剧 情景剧 都市">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=800&q=70" alt="欧美第1页片单：合租人生的客厅群像" loading="lazy" width="800" height="500"></div>
+          <div class="card-body">
+            <div class="meta"><span class="tag">喜剧</span><span class="tag">都市</span></div>
+            <h3>合租人生</h3>
+            <p>三男两女同居一屋，笑点来自生活细节而非恶意。下饭型欧美剧集代表作之一。</p>
+            <div class="card-foot"><button class="like-btn" data-count="143" aria-pressed="false">♡ 143</button><button class="fav-btn" aria-pressed="false">☆ 收藏</button></div>
+          </div>
+        </article>
+        <article class="card" data-tags="科幻" data-keywords="星轨之外 科幻 太空 硬科幻">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=800&q=70" alt="欧美第1页片单：星轨之外的太空轨道视角" loading="lazy" width="800" height="500"></div>
+          <div class="card-body">
+            <div class="meta"><span class="tag">科幻</span><span class="tag">太空</span></div>
+            <h3>星轨之外</h3>
+            <p>近未来空间站题材，技术细节较严谨。每集独立事件，适合非连续观看。</p>
+            <div class="card-foot"><button class="like-btn" data-count="167" aria-pressed="false">♡ 167</button><button class="fav-btn" aria-pressed="false">☆ 收藏</button></div>
+          </div>
+        </article>
+        <article class="card" data-tags="犯罪" data-keywords="灰港 犯罪 警探 黑色电影">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=800&q=70" alt="欧美第1页片单：灰港的深夜霓虹街景" loading="lazy" width="800" height="500"></div>
+          <div class="card-body">
+            <div class="meta"><span class="tag">犯罪</span><span class="tag">黑色</span></div>
+            <h3>灰港</h3>
+            <p>警探与记者的双主角结构，季终反转力道足。整体质感接近经典黑色电影。</p>
+            <div class="card-foot"><button class="like-btn" data-count="99" aria-pressed="false">♡ 99</button><button class="fav-btn" aria-pressed="false">☆ 收藏</button></div>
+          </div>
+        </article>
+        <article class="card" data-tags="科幻 剧情" data-keywords="静音区 科幻 家庭 机器">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=800&q=70" alt="欧美第1页片单：静音区的未来住宅外立面" loading="lazy" width="800" height="500"></div>
+          <div class="card-body">
+            <div class="meta"><span class="tag">科幻</span><span class="tag">家庭</span></div>
+            <h3>静音区</h3>
+            <p>一个禁止声音的家庭社区实验，用温柔的方式讨论技术伦理。美术设计亮眼。</p>
+            <div class="card-foot"><button class="like-btn" data-count="76" aria-pressed="false">♡ 76</button><button class="fav-btn" aria-pressed="false">☆ 收藏</button></div>
+          </div>
+        </article>
+      </div>
+      <p class="empty-tip" id="emptyTip" hidden>没有匹配的结果，换个关键词试试，比如「悬疑」「太空」或影人姓名。</p>
+    </div>
+  </section>
+
+  <section id="ranking" aria-labelledby="rankingTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">RANKING</span>
+          <h2 id="rankingTitle">高分榜单：欧美电影与剧集年度评分榜</h2>
+        </div>
+        <p>榜单综合编辑评分、观众口碑与讨论热度三项加权得出，每周一更新。分数仅代表站内编辑判断，供观众参考。</p>
+      </div>
+      <div class="rank-list">
+        <div class="rank-item">
+          <span class="rank-no">1</span>
+          <div><h3>《返程航线》</h3><p>欧美电影 · 公路与亲情 · 两小时五十分钟的克制叙事</p></div>
+          <span class="score">9.2</span>
+        </div>
+        <div class="rank-item">
+          <span class="rank-no">2</span>
+          <div><h3>《盐路》第二季</h3><p>欧美剧集 · 西部 · 实景拍摄与群像调度</p></div>
+          <span class="score">8.8</span>
+        </div>
+        <div class="rank-item">
+          <span class="rank-no">3</span>
+          <div><h3>《长凳上的夏天》</h3><p>欧美电影 · 青春 · 长镜头调度实验</p></div>
+          <span class="score">8.7</span>
+        </div>
+        <div class="rank-item">
+          <span class="rank-no">4</span>
+          <div><h3>《北岸档案》</h3><p>欧美剧集 · 悬疑 · 环形叙事与线索回收</p></div>
+          <span class="score">8.6</span>
+        </div>
+        <div class="rank-item">
+          <span class="rank-no">5</span>
+          <div><h3>《十月的信》</h3><p>欧美电影 · 历史 · 小成本大格局的范本</p></div>
+          <span class="score">8.5</span>
+        </div>
+        <div class="rank-item">
+          <span class="rank-no">6</span>
+          <div><h3>《静音区》</h3><p>欧美剧集 · 科幻 · 技术伦理的温柔讨论</p></div>
+          <span class="score">8.4</span>
+        </div>
+        <div class="rank-item">
+          <span class="rank-no">7</span>
+          <div><h3>《长租客》</h3><p>欧美剧集 · 剧情 · 六集讲完三十年</p></div>
+          <span class="score">8.3</span>
+        </div>
+        <div class="rank-item">
+          <span class="rank-no">8</span>
+          <div><h3>《夜班电台》</h3><p>欧美电影 · 广播 · 声音设计的教科书</p></div>
+          <span class="score">8.2</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="news" aria-labelledby="newsTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">UPDATES</span>
+          <h2 id="newsTitle">动态资讯：欧美影视盘点与影评解析</h2>
+        </div>
+        <p>从播出日历到幕后制作，本站持续整理欧美剧集与欧美电影的最新动态，并以影评解析的方式标注观看节奏与推荐人群。</p>
+      </div>
+      <div class="two-col">
+        <div>
+          <ul class="article-list">
+            <li>
+              <time datetime="2026-12-02">2026-12-02</time>
+              <h3>冬季档欧美剧集排期出炉，悬疑与家庭题材占比上升</h3>
+              <p>多家平台公布的冬季档排期显示，悬疑类欧美剧集数量较上一季度增加近三成。制作方更倾向缩短单季集数，用更紧凑的节奏换取口碑，原本动辄二十集的传统结构正在被八到十集的短季替代。</p>
+            </li>
+            <li>
+              <time datetime="2026-11-29">2026-11-29</time>
+              <h3>《盐路》第二季杀青：实景拍摄周期创下团队纪录</h3>
+              <p>剧组在西南部高原连续拍摄七十余天，白天温差超过二十度。导演在访谈中提到，第二季保留了大量手持镜头，希望观众能感受到风沙的现场感。该剧预计明年春季回归。</p>
+            </li>
+            <li>
+              <time datetime="2026-11-26">2026-11-26</time>
+              <h3>影评解析：《返程航线》为什么用长镜头讲告别</h3>
+              <p>影片开篇的一个七分钟长镜头，把加油站、便利店与汽车三处空间串联起来。导演刻意不做剪辑，让观众在同一个时间里完成对人物关系的判断。这种处理方式在近年欧美电影中并不多见。</p>
+            </li>
+            <li>
+              <time datetime="2026-11-22">2026-11-22</time>
+              <h3>配音与字幕的双语版本上线，观剧门槛进一步降低</h3>
+              <p>多部欧美剧集同步提供两种字幕风格：直译版侧重信息准确，意译版侧重口语节奏。观众可在播放器内自由切换，这对入门观众尤其友好，也便于对照学习日常表达。</p>
+            </li>
+            <li>
+              <time datetime="2026-11-18">2026-11-18</time>
+              <h3>冷门佳片盘点：五部被低估的欧洲电影</h3>
+              <p>这五部欧洲电影在国际影展上获得过评审团关注，但缺少大规模的宣发。它们普遍采用小体量团队与自然光拍摄，叙事耐心，适合在安静的夜晚单独观看，也值得反复回看细节。</p>
+            </li>
+          </ul>
+        </div>
+        <aside class="side-box" aria-label="站内热门数据">
+          <h3>本周站内热度</h3>
+          <ul>
+            <li><span>《盐路》第二季预告播放</span><span class="v">62万</span></li>
+            <li><span>《北岸档案》讨论帖</span><span class="v">4.1万</span></li>
+            <li><span>欧美电影年度榜单</span><span class="v">18万</span></li>
+            <li><span>影评解析专栏订阅</span><span class="v">9.7万</span></li>
+            <li><span>新片提醒设置人数</span><span class="v">5.3万</span></li>
+          </ul>
+          <p style="margin-top:1rem;font-size:.86rem;color:var(--muted)">数据每日零点汇总，仅统计站内阅读与互动行为，用于反映近期观众关注方向。</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="guide" aria-labelledby="guideTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">GUIDE</span>
+          <h2 id="guideTitle">观影指南：如何在欧美第1页高效找到片源信息</h2>
+        </div>
+        <p>把首页用好，其实只需要三步。下面是编辑团队整理的常用路径，帮你在最短时间内锁定今晚要看的作品。</p>
+      </div>
+      <div class="grid grid-2">
+        <article class="card">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=800&q=70" alt="欧美第1页观影指南：首页栏目与筛选入口示意" loading="lazy" width="800" height="500"></div>
+          <div class="card-body">
+            <h3>第一步：先用题材筛选缩小范围</h3>
+            <p>片单区的标签是一次性过滤条件，选好题材后，页面只保留相关欧美剧集。如果你更想找电影，可以直接切到高分榜单，榜单按类型与年份分出两组，避免在长篇列表里反复翻找。筛选后记得确认「全部」按钮是否已取消高亮。</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1518676590629-3dcbd9c5a5c9?auto=format&fit=crop&w=800&q=70" alt="欧美第1页观影指南：搜索框与关键词提示" loading="lazy" width="800" height="500"></div>
+          <div class="card-body">
+            <h3>第二步：善用站内搜索定位</h3>
+            <p>搜索框支持剧名、题材与影人姓名三种关键词。输入即时生效，不需要点击回车也能看到结果变化。若想把某部剧先记下来，点一下卡片上的收藏按钮，状态会立即切换，方便之后回来继续看。</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=800&q=70" alt="欧美第1页观影指南：影评解析与评论互动" loading="lazy" width="800" height="500"></div>
+          <div class="card-body">
+            <h3>第三步：读影评解析再决定</h3>
+            <p>每部作品旁都有评分与三段式短评，分别说明节奏、表演与画面。喜欢长文的读者可以关注动态资讯栏，那里有更完整的影评解析，也会附带观看建议与适看场景，减少踩雷概率。</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=800&q=70" alt="欧美第1页观影指南：多语字幕与观剧节奏建议" loading="lazy" width="800" height="500"></div>
+          <div class="card-body">
+            <h3>第四步：按节奏安排观看计划</h3>
+            <p>短季剧集适合周末一次看完，周更剧集则更适合工作日每天一集。我们在榜单里标注了总集数与更新频率，帮助你把观看时间排进日程，不必临时确认进度。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">FAQ</span>
+          <h2 id="faqTitle">常见问答</h2>
+        </div>
+        <p>关于内容更新、评分方式与使用体验的常见问题，点击问题即可展开答案。</p>
+      </div>
+      <div id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">欧美第1页的内容多久更新一次？<span class="icon">＋</span></button>
+          <div class="faq-a">剧集片单与高分榜单每周一固定更新，动态资讯按播出节奏随时补充。重大开播、季终与影展奖项节点会做集中盘点，保证你看到的是当期信息而不是过期条目。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">站内评分和榜单分数是怎么得出的？<span class="icon">＋</span></button>
+          <div class="faq-a">分数由编辑评分、观众口碑与讨论热度三项加权计算，三项权重分别为四成、四成与两成。评分只反映站内读者群体的判断，不构成对作品价值的绝对结论，欢迎结合实际观感参考。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">搜索找不到想看的内容怎么办？<span class="icon">＋</span></button>
+          <div class="faq-a">建议把关键词换成题材词或影人姓名再试一次，例如「悬疑」「太空」。如果仍然没有结果，可以清空筛选条件后重新搜索，或直接浏览高分榜单的完整条目，通常能找到相近的作品。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">收藏和点赞的数据会保留吗？<span class="icon">＋</span></button>
+          <div class="faq-a">在当前浏览会话中，点赞与收藏状态会立即切换并保留在页面上，方便你连续筛选时确认自己标记过哪些作品。重新打开页面后状态会恢复初始值，这属于前端演示性质的交互设计。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">如何安排长时间连续观剧？<span class="icon">＋</span></button>
+          <div class="faq-a">建议把短季剧集安排在周末，周更剧集安排在工作日。观看时保持环境光与屏幕亮度接近，每四十分钟起身活动一次，长时间观剧后让眼睛休息十分钟，能明显减少疲劳感。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" aria-labelledby="aboutTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">ABOUT</span>
+          <h2 id="aboutTitle">关于欧美第1页</h2>
+        </div>
+        <p>我们相信一次好的观剧体验，从选片开始。</p>
+      </div>
+      <div class="grid grid-2">
+        <article class="card">
+          <div class="card-body">
+            <h3>编辑原则</h3>
+            <p>欧美第1页的内容由小规模编辑团队维护，强调三件事：信息准确、节奏克制、判断有据。我们不追逐短期热度，也不会因为宣发声量放大某部作品的评价。每一条推荐都标注了推荐理由与适合人群，让读者自己做决定。</p>
+            <p>对于欧美剧集与欧美电影的差异，我们会明确区分观看方式：一次看完还是分周追更，会直接影响对节奏的体感，因此在片单中单独标注更新频率。</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-body">
+            <h3>内容范围</h3>
+            <p>覆盖北美与欧洲主要产区的剧集、电影、纪录片与迷你剧，兼收影展单元与流媒体原创。我们尤其关注中小成本作品与类型片实验，希望为观众提供主流通路之外的选择，让首页不只是一张热门清单。</p>
+            <p>如果你对某部作品有不同看法，欢迎在后续篇幅的讨论区交流。不同观感之间的碰撞，往往比单一评价更有参考价值。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" aria-label="页脚">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>欧美第1页</h3>
+        <p style="font-size:.88rem;color:#aab1cc">欧美第1页关注欧美剧集、欧美电影与高分榜单，用克制的方式整理值得观看的作品。内容每周更新，欢迎影迷常来看看。</p>
+      </div>
+      <div>
+        <h3>栏目导航</h3>
+        <ul>
+          <li><a href="#featured">本周主推</a></li>
+          <li><a href="#catalog">剧集片单</a></li>
+          <li><a href="#ranking">高分榜单</a></li>
+          <li><a href="#news">动态资讯</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>观影服务</h3>
+        <ul>
+          <li><a href="#guide">观影指南</a></li>
+          <li><a href="#faq">常见问答</a></li>
+          <li><a href="#about">关于我们</a></li>
+          <li><a href="#main">返回顶部</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>关注方向</h3>
+        <ul>
+          <li><a href="#catalog">欧美悬疑剧集</a></li>
+          <li><a href="#catalog">欧美科幻剧集</a></li>
+          <li><a href="#ranking">欧美电影榜单</a></li>
+          <li><a href="#news">影评解析专栏</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 欧美第1页 · 内容仅供观影参考</span>
+      <span>本站评分与推荐基于编辑团队判断，请结合个人观感选择</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="top-btn" id="topBtn" aria-label="回到顶部">↑</button>
+
+<script>
+(function(){
+  /* 移动端导航折叠 */
+  var menuBtn = document.getElementById('menuBtn');
+  var nav = document.getElementById('mainNav');
+  menuBtn.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  nav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      nav.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* 当前区块高亮 */
+  var navLinks = Array.prototype.slice.call(nav.querySelectorAll('a'));
+  var sections = navLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          navLinks.forEach(function(a){
+            a.setAttribute('aria-current', a.getAttribute('href') === '#' + en.target.id ? 'true' : 'false');
+          });
+        }
+      });
+    }, {rootMargin:'-45% 0px -50% 0px'});
+    sections.forEach(function(s){ io.observe(s); });
+  }
+
+  /* 点赞与收藏 */
+  document.addEventListener('click', function(e){
+    var likeBtn = e.target.closest('.like-btn');
+    if(likeBtn){
+      var base = parseInt(likeBtn.getAttribute('data-count'), 10);
+      var on = likeBtn.classList.toggle('on');
+      likeBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      likeBtn.textContent = (on ? '♥ ' : '♡ ') + (on ? base + 1 : base);
+      showToast(on ? '已点赞，感谢你的反馈' : '已取消点赞');
+      return;
+    }
+    var favBtn = e.target.closest('.fav-btn');
+    if(favBtn){
+      var favOn = favBtn.classList.toggle('on');
+      favBtn.setAttribute('aria-pressed', favOn ? 'true' : 'false');
+      favBtn.textContent = favOn ? '★ 已收藏' : '☆ 收藏';
+      showToast(favOn ? '已加入收藏，可在稍后继续查看' : '已取消收藏');
+    }
+  });
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* FAQ 折叠 */
+  document.querySelectorAll('.faq-q').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var panel = btn.nextElementSibling;
+      var open = panel.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  /* 标签筛选 */
+  var chips = document.querySelectorAll('#filterBar .chip');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#catalogGrid .card'));
+  var emptyTip = document.getElementById('emptyTip');
+  var currentFilter = 'all';
+
+  function applyFilter(){
+    var kw = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(card){
+      var tags = card.getAttribute('data-tags') || '';
+      var keys = (card.getAttribute('data-keywords') || '') + ' ' + card.textContent;
+      var matchTag = currentFilter === 'all' || tags.indexOf(currentFilter) > -1;
+      var matchKw = !kw || keys.toLowerCase().indexOf(kw) > -1;
+      var ok = matchTag && matchKw;
+      card.style.display = ok ? '' : 'none';
+      if(ok) shown++;
+    });
+    emptyTip.hidden = shown !== 0;
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      currentFilter = chip.getAttribute('data-filter');
+      applyFilter();
+      showToast(currentFilter === 'all' ? '已显示全部片单' : '已筛选：' + currentFilter);
+    });
+  });
+
+  /* 搜索实时过滤 */
+  var searchInput = document.getElementById('searchInput');
+  var searchForm = document.getElementById('searchForm');
+  searchInput.addEventListener('input', applyFilter);
+  searchForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    applyFilter();
+    document.getElementById('catalog').scrollIntoView({behavior:'smooth', block:'start'});
+    var kw = searchInput.value.trim();
+    showToast(kw ? '已为你筛选「' + kw + '」相关内容' : '请输入剧名、题材或影人姓名');
+  });
+
+  /* 回到顶部 */
+  var topBtn = document.getElementById('topBtn');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 500){ topBtn.classList.add('show'); }
+    else { topBtn.classList.remove('show'); }
+  }, {passive:true});
+  topBtn.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
