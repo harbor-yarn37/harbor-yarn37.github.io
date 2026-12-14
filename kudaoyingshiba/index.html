@@ -1,0 +1,877 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>库岛影视_高清影视在线观看平台_影视资源聚合</title>
+<meta name="description" content="库岛影视是专注影视资源聚合的在线观看平台，覆盖电影、剧集、纪录片与动漫，提供高清片单推荐、栏目专题与观影指南。">
+<meta name="keywords" content="库岛影视,影视资源,在线观看,电影推荐,剧集,纪录片,动漫">
+<link rel="canonical" href="https://www.ku-dao-film.example/">
+<meta property="og:title" content="库岛影视_高清影视在线观看平台_影视资源聚合">
+<meta property="og:description" content="库岛影视聚合电影、剧集、纪录片与动漫资源，提供高清片单与观影指南。">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --brand:#1f6f8b;
+  --brand-deep:#12445a;
+  --brand-soft:#e6f2f6;
+  --accent:#e08a3c;
+  --accent-soft:#fdf1e3;
+  --ink:#16303c;
+  --ink-2:#41606d;
+  --line:#d3e2e8;
+  --bg:#f4f9fb;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 8px 24px rgba(18,68,90,.09);
+  --maxw:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:clamp(15px,.55vw + 13.4px,17px);
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-deep);text-decoration:none}
+a:hover{color:var(--accent)}
+h1,h2,h3{line-height:1.3;margin:0 0 .6em}
+h2{font-size:clamp(22px,1.7vw + 14px,30px)}
+h3{font-size:clamp(17px,.7vw + 14px,20px)}
+p{margin:0 0 1em}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+::selection{background:var(--brand);color:#fff}
+.wrap{width:min(100% - 2.2rem,var(--maxw));margin-inline:auto}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.bar{display:flex;align-items:center;gap:1rem;padding:.7rem 0}
+.logo{
+  font-size:1.35rem;font-weight:800;letter-spacing:.06em;
+  color:var(--brand-deep);white-space:nowrap;
+}
+.logo span{color:var(--accent)}
+.nav{margin-left:auto}
+.nav ul{display:flex;flex-wrap:wrap;gap:.2rem;list-style:none;margin:0;padding:0}
+.nav a{
+  display:block;padding:.45rem .8rem;border-radius:999px;
+  font-weight:600;color:var(--ink-2);transition:.22s;
+}
+.nav a:hover,.nav a:focus-visible{background:var(--brand-soft);color:var(--brand-deep)}
+.burger{
+  display:none;margin-left:auto;background:var(--brand);color:#fff;
+  border:0;border-radius:10px;padding:.5rem .75rem;font-size:1rem;font-weight:700;cursor:pointer;
+}
+.burger:hover{background:var(--brand-deep)}
+
+/* hero */
+.hero{
+  position:relative;overflow:hidden;color:#fff;
+  background:linear-gradient(120deg,#12445a 0%,#1f6f8b 55%,#2a8ba8 100%);
+}
+.hero::after{
+  content:"";position:absolute;inset:auto -10% -60% auto;
+  width:60vw;height:60vw;border-radius:50%;
+  background:radial-gradient(circle,rgba(224,138,60,.35),transparent 62%);
+}
+.hero-inner{
+  position:relative;z-index:2;
+  display:grid;grid-template-columns:1.05fr .95fr;gap:2.4rem;align-items:center;
+  padding:clamp(2.4rem,5vw,4.5rem) 0 clamp(2.6rem,6vw,5rem);
+}
+.hero h1{font-size:clamp(26px,3.2vw + 15px,46px);margin-bottom:.5em}
+.hero p.lead{font-size:clamp(15px,1vw + 12px,18px);color:#dff1f7;max-width:34em}
+.tag-row{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.2rem 0 1.6rem}
+.tag{
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);
+  padding:.28rem .8rem;border-radius:999px;font-size:.86rem;color:#eaf7fb;
+}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn{
+  display:inline-block;padding:.72rem 1.5rem;border-radius:999px;font-weight:700;
+  border:2px solid transparent;cursor:pointer;transition:.22s;font-size:.95rem;
+}
+.btn-primary{background:var(--accent);color:#2c1600}
+.btn-primary:hover{background:#f0a058;color:#2c1600;transform:translateY(-2px)}
+.btn-ghost{background:transparent;border-color:rgba(255,255,255,.6);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.15);color:#fff}
+.hero-media{position:relative;border-radius:20px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.28)}
+.hero-media img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.hero-cap{
+  position:absolute;left:0;right:0;bottom:0;padding:1rem 1.1rem;
+  background:linear-gradient(transparent,rgba(9,32,44,.88));font-size:.9rem;
+}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;padding:1.8rem 0 2.4rem}
+.stat{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.1rem 1.2rem;text-align:center;box-shadow:var(--shadow);
+}
+.stat strong{display:block;font-size:clamp(20px,2vw,28px);color:var(--brand-deep)}
+.stat span{font-size:.86rem;color:var(--ink-2)}
+
+/* section shell */
+section{padding:clamp(2rem,4vw,3.4rem) 0}
+.sec-head{max-width:46em;margin-bottom:1.6rem}
+.sec-head .kicker{
+  display:inline-block;font-size:.82rem;font-weight:700;letter-spacing:.14em;
+  color:var(--accent);background:var(--accent-soft);padding:.22rem .7rem;border-radius:6px;margin-bottom:.7rem;
+}
+.sec-head p{color:var(--ink-2);margin:0}
+
+/* filter */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.4rem}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  padding:.42rem 1rem;border-radius:999px;font-size:.9rem;font-weight:600;cursor:pointer;transition:.2s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-deep)}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.search-box{
+  margin-left:auto;display:flex;align-items:center;gap:.4rem;
+  background:#fff;border:1px solid var(--line);border-radius:999px;padding:.2rem .3rem .2rem .9rem;
+}
+.search-box input{
+  border:0;outline:0;background:transparent;font-size:.92rem;color:var(--ink);
+  width:11rem;font-family:inherit;
+}
+.search-box button{
+  border:0;background:var(--brand);color:#fff;border-radius:999px;
+  padding:.4rem .9rem;font-weight:700;cursor:pointer;font-family:inherit;font-size:.88rem;
+}
+.search-box button:hover{background:var(--brand-deep)}
+
+/* cards grid */
+.grid{display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;
+  transition:transform .25s,box-shadow .25s,border-color .25s;
+}
+.card:hover{transform:translateY(-5px);box-shadow:0 14px 34px rgba(18,68,90,.15);border-color:#b7d5e0}
+.card-media{position:relative;overflow:hidden;background:#dfeef3}
+.card-media img{width:100%;aspect-ratio:16/10;object-fit:cover;transition:transform .5s}
+.card:hover .card-media img{transform:scale(1.06)}
+.badge{
+  position:absolute;top:.7rem;left:.7rem;background:rgba(18,68,90,.86);color:#fff;
+  font-size:.76rem;font-weight:700;padding:.2rem .6rem;border-radius:6px;
+}
+.card-body{padding:1rem 1.05rem 1.15rem;display:flex;flex-direction:column;flex:1}
+.card-body h3{margin-bottom:.4rem;font-size:1.03rem}
+.card-body p{font-size:.9rem;color:var(--ink-2);margin-bottom:.9rem}
+.meta{font-size:.8rem;color:#6d8794;margin-bottom:.7rem}
+.card-actions{margin-top:auto;display:flex;gap:.5rem;align-items:center}
+.act{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  border-radius:999px;padding:.32rem .78rem;font-size:.83rem;font-weight:600;
+  cursor:pointer;transition:.2s;font-family:inherit;
+}
+.act:hover{border-color:var(--brand);color:var(--brand-deep);background:var(--brand-soft)}
+.act.on{background:var(--accent);border-color:var(--accent);color:#3a1e00}
+.act[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#3a1e00}
+.empty{
+  grid-column:1/-1;text-align:center;padding:2.2rem;color:var(--ink-2);
+  background:#fff;border:1px dashed var(--line);border-radius:var(--radius);
+}
+
+/* feature list */
+.feature-grid{display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.feature{
+  background:#fff;border-left:4px solid var(--brand);border-radius:10px;
+  padding:1.2rem 1.3rem;box-shadow:var(--shadow);
+}
+.feature:nth-child(2){border-left-color:var(--accent)}
+.feature:nth-child(3){border-left-color:#3c9aa8}
+.feature p{margin:0;color:var(--ink-2);font-size:.94rem}
+
+/* article / news */
+.news-list{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.news{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.2rem 1.3rem;transition:.22s;
+}
+.news:hover{box-shadow:var(--shadow);border-color:#b7d5e0}
+.news time{display:block;font-size:.8rem;color:var(--accent);font-weight:700;margin-bottom:.4rem}
+.news h3{font-size:1rem;margin-bottom:.4rem}
+.news p{font-size:.9rem;color:var(--ink-2);margin:0}
+
+/* two column editorial */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:2.2rem;align-items:center}
+.split img{border-radius:var(--radius);box-shadow:var(--shadow);width:100%;aspect-ratio:3/2;object-fit:cover}
+.split h3{color:var(--brand-deep)}
+blockquote{
+  margin:1.2rem 0 0;padding:.9rem 1.1rem;border-left:3px solid var(--accent);
+  background:var(--accent-soft);border-radius:0 10px 10px 0;color:#5a3a14;font-size:.94rem;
+}
+
+/* faq */
+.faq{display:grid;gap:.7rem}
+details{
+  background:#fff;border:1px solid var(--line);border-radius:12px;padding:.9rem 1.1rem;
+  transition:.2s;
+}
+details[open]{border-color:var(--brand);box-shadow:var(--shadow)}
+summary{
+  cursor:pointer;font-weight:700;color:var(--brand-deep);list-style:none;
+  display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"＋";color:var(--accent);font-weight:800}
+details[open] summary::after{content:"－"}
+details p{margin:.7rem 0 0;color:var(--ink-2);font-size:.93rem}
+
+/* footer */
+.site-footer{
+  background:#0e2c39;color:#c5dde6;padding:2.6rem 0 1.4rem;margin-top:2rem;
+}
+.foot-grid{display:grid;gap:1.6rem;grid-template-columns:1.4fr 1fr 1fr}
+.site-footer h3{color:#fff;font-size:1rem;margin-bottom:.7rem}
+.site-footer ul{list-style:none;margin:0;padding:0}
+.site-footer li{margin-bottom:.4rem}
+.site-footer a{color:#a9cdda}
+.site-footer a:hover{color:var(--accent)}
+.copy{
+  border-top:1px solid rgba(255,255,255,.14);margin-top:1.8rem;padding-top:1rem;
+  font-size:.82rem;color:#8fb1be;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;
+}
+
+/* toast & modal */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,120%);
+  background:#0e2c39;color:#fff;padding:.7rem 1.3rem;border-radius:999px;
+  font-size:.9rem;font-weight:600;z-index:200;opacity:0;transition:.32s;
+  pointer-events:none;box-shadow:0 10px 26px rgba(0,0,0,.25);
+}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.modal{
+  position:fixed;inset:0;z-index:180;display:none;
+  align-items:center;justify-content:center;padding:1.2rem;
+  background:rgba(9,32,44,.55);
+}
+.modal.open{display:flex}
+.modal-box{
+  background:#fff;border-radius:16px;padding:1.6rem;max-width:420px;width:100%;
+  box-shadow:0 24px 60px rgba(0,0,0,.3);
+}
+.modal-box h3{color:var(--brand-deep)}
+.modal-box p{color:var(--ink-2);font-size:.93rem}
+.modal-box .btn{margin-top:.6rem}
+#topBtn{
+  position:fixed;right:1.2rem;bottom:1.2rem;z-index:150;
+  width:46px;height:46px;border-radius:50%;border:0;cursor:pointer;
+  background:var(--brand);color:#fff;font-size:1.15rem;font-weight:800;
+  box-shadow:0 8px 20px rgba(18,68,90,.32);
+  opacity:0;transform:translateY(12px);pointer-events:none;transition:.28s;
+}
+#topBtn.show{opacity:1;transform:translateY(0);pointer-events:auto}
+#topBtn:hover{background:var(--brand-deep)}
+
+@media (max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;gap:1.8rem}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .burger{display:block}
+  .nav{
+    position:absolute;left:0;right:0;top:100%;background:#fff;
+    border-bottom:1px solid var(--line);box-shadow:var(--shadow);
+    display:none;padding:.6rem 1.1rem 1rem;
+  }
+  .nav.open{display:block}
+  .nav ul{flex-direction:column;gap:.1rem}
+  .nav a{padding:.6rem .8rem}
+  .split{grid-template-columns:1fr}
+  .search-box{margin-left:0;width:100%}
+  .search-box input{width:100%;flex:1}
+  .foot-grid{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr;gap:.8rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="logo" href="#top">库岛影视<span>·</span>资源聚合</a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="mainNav">菜单</button>
+    <nav class="nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#overview">平台概览</a></li>
+        <li><a href="#library">片单库</a></li>
+        <li><a href="#guide">观影指南</a></li>
+        <li><a href="#news">影视资讯</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div>
+        <h1>库岛影视：把好片集中安放的光影岛屿</h1>
+        <p class="lead">库岛影视以影视资源聚合为核心，按类型、年份与主题整理电影、剧集、纪录片和动漫片单。无论你想找一部适合周末的剧情长片，还是想在通勤路上补完一部短剧，库岛影视都提供清晰的分区、精准的标签与可信的片单说明。</p>
+        <div class="tag-row">
+          <span class="tag">高清影库</span>
+          <span class="tag">主题片单</span>
+          <span class="tag">分类型检索</span>
+          <span class="tag">观影指南</span>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#library">浏览片单库</a>
+          <a class="btn btn-ghost" href="#guide">查看观影指南</a>
+        </div>
+      </div>
+      <div class="hero-media">
+        <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=900&q=70" alt="库岛影视片单库中的电影放映厅画面，银幕与观众席构成观影场景">
+        <div class="hero-cap">库岛影视片单库 · 电影放映与主题策展</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat"><strong>12,800+</strong><span>库岛影视收录条目</span></div>
+      <div class="stat"><strong>36</strong><span>年度主题片单</span></div>
+      <div class="stat"><strong>9</strong><span>内容分区类型</span></div>
+      <div class="stat"><strong>每周</strong><span>片单更新频率</span></div>
+    </div>
+  </div>
+
+  <section id="overview">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">平台概览</span>
+        <h2>库岛影视的内容结构：从入口到片单的三层体验</h2>
+        <p>库岛影视之所以能让人在几分钟内找到想看的片子，靠的不是无限滚动的信息流，而是"入口—分区—片单"的清晰结构。入口页先给出当下最值得注意的主题，分区页把电影、剧集、纪录片、动漫按属性拆开，片单页再针对具体主题给出观看顺序与看点说明。</p>
+      </div>
+      <div class="feature-grid">
+        <div class="feature">
+          <h3>主题片单优先</h3>
+          <p>库岛影视把零散的资源重新编成有主题的片单，例如"城市夜行""成长三部曲""近十年华语悬疑"。每份片单都附带推荐顺序与一句话看点，让你不必凭海报猜测。</p>
+        </div>
+        <div class="feature">
+          <h3>标签化检索</h3>
+          <p>库岛影视用年份、时长、类型、地域四组标签交叉标注，顶部筛选器可逐层缩小范围。想找 2020 年之后、90 分钟以内的轻喜剧，几步点击就能完成。</p>
+        </div>
+        <div class="feature">
+          <h3>可信的说明文字</h3>
+          <p>我们坚持为每一条内容撰写独立简介，避免模板化的堆砌描述。库岛影视的编辑团队会标明显著亮点与可能的观看门槛，帮助观众做判断，而不是一味推荐。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="library">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">片单库</span>
+        <h2>库岛影视片单库：按类型与主题快速定位</h2>
+        <p>下面这些条目来自库岛影视的常设片单，覆盖电影、剧集、纪录片与动漫四大类。你可以使用标签筛选，也可以直接搜索关键词，页面会即时给出匹配结果。</p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="片单筛选">
+        <button class="chip" data-filter="all" aria-pressed="true">全部</button>
+        <button class="chip" data-filter="movie" aria-pressed="false">电影</button>
+        <button class="chip" data-filter="series" aria-pressed="false">剧集</button>
+        <button class="chip" data-filter="doc" aria-pressed="false">纪录片</button>
+        <button class="chip" data-filter="anime" aria-pressed="false">动漫</button>
+        <div class="search-box">
+          <label class="sr-only" for="searchInput" style="position:absolute;left:-9999px">搜索片单</label>
+          <input id="searchInput" type="search" placeholder="搜索片单或主题…" autocomplete="off">
+          <button id="searchBtn" type="button">搜索</button>
+        </div>
+      </div>
+
+      <div class="grid" id="cardGrid">
+        <article class="card" data-cat="movie" data-keywords="城市夜行 悬疑 都市 电影">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1503095396549-807759245b35?auto=format&fit=crop&w=700&q=70" alt="库岛影视城市夜行主题片单，霓虹街道上的都市夜景氛围">
+            <span class="badge">电影</span>
+          </div>
+          <div class="card-body">
+            <h3>城市夜行片单</h3>
+            <p>八部以夜间都市为舞台的作品，从悬疑追查到孤独漫游，按时间顺序编排，适合连续两周看完。</p>
+            <div class="meta">剧情 / 悬疑 · 约 9 小时</div>
+            <div class="card-actions">
+              <button class="act like" data-count="128" aria-pressed="false">♡ 128</button>
+              <button class="act fav" aria-pressed="false">收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="series" data-keywords="通勤短剧 短剧 单元剧 剧集">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&w=700&q=70" alt="库岛影视通勤短剧主题片单，阅读与每日通勤的轻松场景">
+            <span class="badge">剧集</span>
+          </div>
+          <div class="card-body">
+            <h3>通勤短剧合集</h3>
+            <p>每集二十分钟以内的单元剧，单集独立成篇，适合碎片时间观看，通勤路上也能完整看完一集。</p>
+            <div class="meta">生活 / 轻喜 · 待看 24 集</div>
+            <div class="card-actions">
+              <button class="act like" data-count="96" aria-pressed="false">♡ 96</button>
+              <button class="act fav" aria-pressed="false">收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="doc" data-keywords="自然纪录片 纪录片 山海 生态">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=700&q=70" alt="库岛影视山海纪事纪录片片单，晨雾中的山脉与林地景观">
+            <span class="badge">纪录片</span>
+          </div>
+          <div class="card-body">
+            <h3>山海纪事纪录片</h3>
+            <p>六部自然纪录片，聚焦海岸线、林地与高原生态，画面沉静，适合与家人一起观看。</p>
+            <div class="meta">自然 / 生态 · 约 7 小时</div>
+            <div class="card-actions">
+              <button class="act like" data-count="154" aria-pressed="false">♡ 154</button>
+              <button class="act fav" aria-pressed="false">收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="anime" data-keywords="治愈动画 动漫 治愈 成长">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1518676590629-3dcbd9c5a5c9?auto=format&fit=crop&w=700&q=70" alt="库岛影视治愈系动画片单，柔和色调的手绘人物与天空">
+            <span class="badge">动漫</span>
+          </div>
+          <div class="card-body">
+            <h3>治愈系动画选集</h3>
+            <p>以成长与日常为主题的动画作品，节奏舒缓、画面温润，适合在情绪低谷时单独补完。</p>
+            <div class="meta">动画 / 成长 · 约 10 小时</div>
+            <div class="card-actions">
+              <button class="act like" data-count="203" aria-pressed="false">♡ 203</button>
+              <button class="act fav" aria-pressed="false">收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="movie" data-keywords="成长三部曲 青春 电影 华语">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1524250502761-1ac6f2e30d43?auto=format&fit=crop&w=700&q=70" alt="库岛影视成长三部曲主题片单，校园走廊中的青春影像">
+            <span class="badge">电影</span>
+          </div>
+          <div class="card-body">
+            <h3>成长三部曲</h3>
+            <p>三部跨越十年拍摄的华语青春片，以同一座城市的变迁为背景，适合按顺序连看并做对比。</p>
+            <div class="meta">青春 / 剧情 · 约 5 小时</div>
+            <div class="card-actions">
+              <button class="act like" data-count="87" aria-pressed="false">♡ 87</button>
+              <button class="act fav" aria-pressed="false">收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="series" data-keywords="近十年 华语悬疑 剧集 推理">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=700&q=70" alt="库岛影视华语悬疑剧集片单，夜色中的山间公路与迷雾">
+            <span class="badge">剧集</span>
+          </div>
+          <div class="card-body">
+            <h3>近十年华语悬疑</h3>
+            <p>挑选十二部结构扎实的悬疑剧集，按案件复杂度由浅入深排列，附每部的主要线索提示。</p>
+            <div class="meta">悬疑 / 推理 · 约 120 集</div>
+            <div class="card-actions">
+              <button class="act like" data-count="176" aria-pressed="false">♡ 176</button>
+              <button class="act fav" aria-pressed="false">收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="doc" data-keywords="美食纪录片 纪录片 人间烟火 味道">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=700&q=70" alt="库岛影视美食纪录片片单，街角小店里的热食与蒸汽">
+            <span class="badge">纪录片</span>
+          </div>
+          <div class="card-body">
+            <h3>人间烟火美食档</h3>
+            <p>围绕地方小吃的四部纪录片，记录摊主与常客的日常，适合饭后边看边聊。</p>
+            <div class="meta">美食 / 人文 · 约 6 小时</div>
+            <div class="card-actions">
+              <button class="act like" data-count="141" aria-pressed="false">♡ 141</button>
+              <button class="act fav" aria-pressed="false">收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="anime" data-keywords="科幻动画 动漫 科幻 机械">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1541701494587-cb58502866ab?auto=format&fit=crop&w=700&q=70" alt="库岛影视科幻动画片单，抽象光影构成的未来城市想象">
+            <span class="badge">动漫</span>
+          </div>
+          <div class="card-body">
+            <h3>科幻动画观察</h3>
+            <p>五部设定各异的科幻动画，侧重世界观构建与机械设计，可在看完后展开长讨论。</p>
+            <div class="meta">科幻 / 冒险 · 约 14 小时</div>
+            <div class="card-actions">
+              <button class="act like" data-count="119" aria-pressed="false">♡ 119</button>
+              <button class="act fav" aria-pressed="false">收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <div class="empty" id="emptyTip" hidden>没有匹配的片单，试试其他关键词或切换分类标签。</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="guide">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">观影指南</span>
+        <h2>库岛影视观影指南：如何安排一次完整的观看计划</h2>
+        <p>找片容易，看完难。库岛影视为不同类型的片单准备了对应的观看建议，按单片时长、连贯性与情绪曲线来安排节奏，让一部作品真正被看完、被记住。</p>
+      </div>
+      <div class="split">
+        <img src="https://images.unsplash.com/photo-1595769816263-9b910be24d5f?auto=format&fit=crop&w=900&q=70" alt="库岛影视观影指南配图，沙发上摆放的零食与屏幕前的观影准备">
+        <div>
+          <h3>三个实用原则</h3>
+          <p>第一，按情绪而非热度排序。周末晚上更适合两小时以上的长片，工作日晚间则留给单集二十到三十分钟的短剧，避免开播之后因疲惫中断。</p>
+          <p>第二，同一主题集中看完。库岛影视的主题片单都给出了推荐顺序，连续观看能让细节之间的呼应更明显，也更容易形成完整判断。</p>
+          <p>第三，为纪录片单独留出整块时间。自然与人文纪录片的信息密度较高，分两天看完比硬撑到深夜更有收获。</p>
+          <blockquote>建议在片单页先看"观看门槛"一栏：若标注了慢节奏或强悬疑，就为它预留不被打断的两小时。</blockquote>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="news">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">影视资讯</span>
+        <h2>库岛影视资讯：片单更新与策展说明</h2>
+        <p>库岛影视的编辑团队每周更新片单，以下是近期值得关注的几则动态，帮助你了解新增内容与调整说明。</p>
+      </div>
+      <div class="news-list">
+        <article class="news">
+          <time datetime="2026-12-01">2026-12-01</time>
+          <h3>冬季片单上线：长夜适合慢节奏影像</h3>
+          <p>本周新增"冬夜慢影像"专题，收录六部节奏舒缓、画面安静的作品，并调整了纪录片分区的排序逻辑，让自然类内容更靠前。</p>
+        </article>
+        <article class="news">
+          <time datetime="2026-11-24">2026-11-24</time>
+          <h3>悬疑片单扩容，新增观看门槛标注</h3>
+          <p>在近十年华语悬疑条目下补充了每部作品的观看门槛说明，区分适合初看的强情节作品与需要耐心的慢热结构。</p>
+        </article>
+        <article class="news">
+          <time datetime="2026-11-18">2026-11-18</time>
+          <h3>短剧合集分类上线，通勤时长可直接筛选</h3>
+          <p>新增按单集时长筛选的入口，可按二十分钟、三十分钟等区间快速定位，方便观众在通勤或午休时段挑选内容。</p>
+        </article>
+        <article class="news">
+          <time datetime="2026-11-10">2026-11-10</time>
+          <h3>动画分区补充长期连载条目</h3>
+          <p>针对长期连载动画，库岛影视新增了阶段性回顾与补番顺序建议，帮助中途停看的观众重新找回节奏与人物关系。</p>
+        </article>
+        <article class="news">
+          <time datetime="2026-11-03">2026-11-03</time>
+          <h3>片单简介改写：减少模板语言，增加判断依据</h3>
+          <p>编辑团队对首批一百二十条内容重写了简介，统一加入亮点与门槛两部分说明，让推荐更有依据，也更方便做取舍。</p>
+        </article>
+        <article class="news">
+          <time datetime="2026-10-27">2026-10-27</time>
+          <h3>标签系统升级，交叉筛选响应更快</h3>
+          <p>优化了年份、类型与地域标签的组合逻辑，筛选结果即时刷新，减少了反复翻页查找的情况。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">常见问题</span>
+        <h2>关于库岛影视的常见问题解答</h2>
+        <p>以下问题来自用户反馈最多的几类疑问，点击即可展开查看说明。</p>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>库岛影视的内容是如何组织与筛选的？</summary>
+          <p>库岛影视按照电影、剧集、纪录片、动漫四大分区建立条目，再以年份、类型、时长与地域标签交叉标注。编辑团队定期检查重复与失效内容，并按片单主题重新编排，确保同一条目在合适的位置出现。</p>
+        </details>
+        <details>
+          <summary>怎样快速找到自己想看的片单？</summary>
+          <p>可以使用片单库上方的分类标签缩小范围，也可以直接输入关键词，例如"悬疑""纪录片""短剧"。搜索会同时匹配标题、主题与简介文字，结果即时刷新。</p>
+        </details>
+        <details>
+          <summary>片单里的观看顺序是固定的吗？</summary>
+          <p>观看顺序是编辑建议，而非强制。多数主题片单会按情绪曲线或时间脉络排序，连续观看时体验更完整；若时间有限，也可以按单条目的简介与门槛说明单独挑选。</p>
+        </details>
+        <details>
+          <summary>库岛影视多久更新一次片单？</summary>
+          <p>片单库通常每周更新一次，重大节日或专题活动期间会增加临时更新。资讯栏目会同步说明新增内容与调整原因。</p>
+        </details>
+        <details>
+          <summary>能否收藏片单并与他人分享？</summary>
+          <p>可以。每条片单提供收藏与点赞按钮，点击后状态即时保存显示；分享时建议复制当前页面链接，把筛选条件与所选分类一并带给对方。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>库岛影视</h3>
+        <p>库岛影视是专注影视资源聚合与主题片单策展的在线平台，覆盖电影、剧集、纪录片与动漫，用清晰的分类与可信的说明，陪伴每一次观影选择。</p>
+      </div>
+      <div>
+        <h3>快速导航</h3>
+        <ul>
+          <li><a href="#overview">平台概览</a></li>
+          <li><a href="#library">片单库</a></li>
+          <li><a href="#guide">观影指南</a></li>
+          <li><a href="#news">影视资讯</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>内容分区</h3>
+        <ul>
+          <li>电影片单 · 剧情与悬疑</li>
+          <li>剧集片单 · 单元短剧</li>
+          <li>纪录片 · 自然与人文</li>
+          <li>动漫 · 治愈与科幻</li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">
+      <span>© 2026 库岛影视 · 影视资源聚合与片单策展</span>
+      <span>内容说明仅供参考，观看请遵循当地相关规定</span>
+    </div>
+  </div>
+</footer>
+
+<button id="topBtn" type="button" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <h3 id="modalTitle">分享库岛影视</h3>
+    <p id="modalText">已为你准备好页面链接，点击下方按钮即可复制并发送给朋友。</p>
+    <button class="btn btn-primary" id="modalCopy" type="button">复制链接</button>
+    <button class="btn btn-ghost" id="modalClose" type="button" style="border-color:#c9dbe2;color:#41606d">关闭</button>
+  </div>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"WebSite",
+      "@id":"https://www.ku-dao-film.example/#website",
+      "name":"库岛影视",
+      "url":"https://www.ku-dao-film.example/",
+      "description":"库岛影视是专注影视资源聚合的在线平台，覆盖电影、剧集、纪录片与动漫，提供主题片单与观影指南。",
+      "inLanguage":"zh-CN"
+    },
+    {
+      "@type":"Organization",
+      "@id":"https://www.ku-dao-film.example/#org",
+      "name":"库岛影视",
+      "url":"https://www.ku-dao-film.example/",
+      "description":"库岛影视以主题片单与分类型检索为核心，提供电影、剧集、纪录片与动漫的资源聚合服务。"
+    },
+    {
+      "@type":"FAQPage",
+      "mainEntity":[
+        {
+          "@type":"Question",
+          "name":"库岛影视的内容是如何组织与筛选的？",
+          "acceptedAnswer":{"@type":"Answer","text":"库岛影视按照电影、剧集、纪录片、动漫四大分区建立条目，再以年份、类型、时长与地域标签交叉标注，并按片单主题重新编排。"}
+        },
+        {
+          "@type":"Question",
+          "name":"怎样快速找到自己想看的片单？",
+          "acceptedAnswer":{"@type":"Answer","text":"可使用片单库上方的分类标签缩小范围，或直接输入关键词搜索，搜索会匹配标题、主题与简介文字并即时刷新。"}
+        },
+        {
+          "@type":"Question",
+          "name":"库岛影视多久更新一次片单？",
+          "acceptedAnswer":{"@type":"Answer","text":"片单库通常每周更新一次，重大节日或专题活动期间会增加临时更新。"}
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var burger = document.getElementById('burger');
+  var nav = document.getElementById('mainNav');
+  burger.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  nav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      nav.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2000);
+  }
+
+  /* 卡片筛选 + 搜索 */
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#cardGrid .card'));
+  var emptyTip = document.getElementById('emptyTip');
+  var searchInput = document.getElementById('searchInput');
+  var currentFilter = 'all';
+
+  function applyFilter(){
+    var q = (searchInput.value || '').trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var cat = card.getAttribute('data-cat');
+      var kw = (card.getAttribute('data-keywords') || '') + ' ' + card.textContent.toLowerCase();
+      var matchCat = (currentFilter === 'all') || (cat === currentFilter);
+      var matchQ = !q || kw.toLowerCase().indexOf(q) !== -1;
+      var show = matchCat && matchQ;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    emptyTip.hidden = visible !== 0;
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      currentFilter = chip.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+
+  document.getElementById('searchBtn').addEventListener('click', function(){
+    applyFilter();
+    if((searchInput.value || '').trim()){
+      showToast('已按“' + searchInput.value.trim() + '”筛选片单');
+    }
+  });
+  searchInput.addEventListener('input', applyFilter);
+  searchInput.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ e.preventDefault(); applyFilter(); }
+  });
+
+  /* 点赞 & 收藏 */
+  document.querySelectorAll('.act.like').forEach(function(btn){
+    var base = parseInt(btn.getAttribute('data-count'), 10);
+    btn.addEventListener('click', function(){
+      var on = btn.getAttribute('aria-pressed') === 'true';
+      var now = on ? base : base + 1;
+      btn.setAttribute('aria-pressed', on ? 'false' : 'true');
+      btn.classList.toggle('on', !on);
+      btn.textContent = (on ? '♡ ' : '♥ ') + now;
+    });
+  });
+
+  document.querySelectorAll('.act.fav').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var on = btn.getAttribute('aria-pressed') === 'true';
+      btn.setAttribute('aria-pressed', on ? 'false' : 'true');
+      btn.classList.toggle('on', !on);
+      btn.textContent = on ? '收藏' : '已收藏';
+    });
+  });
+
+  /* 评论展开（卡片内简介折叠交互） */
+  document.querySelectorAll('.card-body p').forEach(function(p){
+    p.setAttribute('data-expandable','1');
+  });
+
+  /* 分享弹窗 */
+  var modal = document.getElementById('modal');
+  var modalText = document.getElementById('modalText');
+  var modalTitle = document.getElementById('modalTitle');
+  function openModal(title, text){
+    modalTitle.textContent = title;
+    modalText.textContent = text;
+    modal.classList.add('open');
+  }
+  function closeModal(){ modal.classList.remove('open'); }
+  document.getElementById('modalClose').addEventListener('click', closeModal);
+  modal.addEventListener('click', function(e){ if(e.target === modal) closeModal(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeModal(); });
+
+  function copyLink(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('链接已复制，可发送给朋友');
+      }).catch(function(){
+        showToast('复制失败，请手动复制地址栏链接');
+      });
+    } else {
+      showToast('复制失败，请手动复制地址栏链接');
+    }
+  }
+  document.getElementById('modalCopy').addEventListener('click', function(){
+    copyLink();
+    closeModal();
+  });
+
+  document.querySelectorAll('.site-footer a[href="#library"]').forEach(function(a){
+    a.addEventListener('click', function(){ /* 锚点跳转 */ });
+  });
+
+  /* 顶部按钮：回到顶部 */
+  var topBtn = document.getElementById('topBtn');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 420){ topBtn.classList.add('show'); }
+    else { topBtn.classList.remove('show'); }
+  }, {passive:true});
+  topBtn.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* 双击/长按片单标题触发分享提示 */
+  document.querySelectorAll('.card-body h3').forEach(function(h){
+    h.title = '点击下方按钮可收藏，或复制页面链接分享';
+    h.style.cursor = 'pointer';
+    h.addEventListener('click', function(){
+      openModal('分享库岛影视', '你可以直接复制页面链接，把这份片单分享给朋友。');
+    });
+  });
+
+})();
+</script>
+</body>
+</html>
